@@ -1,0 +1,866 @@
+{
+  "kpi": [
+    {
+      "total_sales": 36501046.7,
+      "total_profit": 5785483.62,
+      "profit_margin_pct": 15.85,
+      "total_orders": 9981,
+      "avg_order_value": 3652.3,
+      "total_units_sold": 74858
+    }
+  ],
+  "top_products": [
+    {
+      "Product Name": "Apple iPhone 14",
+      "Category": "Technology",
+      "Sub-Category": "Copiers",
+      "total_sales": 518653.62,
+      "total_profit": 118246.53,
+      "units_sold": 686,
+      "margin_pct": 22.8
+    },
+    {
+      "Product Name": "Sony WH-1000XM5",
+      "Category": "Technology",
+      "Sub-Category": "Accessories",
+      "total_sales": 517269.34,
+      "total_profit": 118935.07,
+      "units_sold": 562,
+      "margin_pct": 22.99
+    },
+    {
+      "Product Name": "Brother HL-L2350DW Printer",
+      "Category": "Technology",
+      "Sub-Category": "Computers",
+      "total_sales": 506129.36,
+      "total_profit": 114822.45,
+      "units_sold": 666,
+      "margin_pct": 22.69
+    },
+    {
+      "Product Name": "Sony WH-1000XM5",
+      "Category": "Technology",
+      "Sub-Category": "Phones",
+      "total_sales": 488219.14,
+      "total_profit": 115663.12,
+      "units_sold": 655,
+      "margin_pct": 23.69
+    },
+    {
+      "Product Name": "Sony WH-1000XM5",
+      "Category": "Technology",
+      "Sub-Category": "Computers",
+      "total_sales": 485719.65,
+      "total_profit": 106256.98,
+      "units_sold": 613,
+      "margin_pct": 21.88
+    },
+    {
+      "Product Name": "Logitech MX Keys",
+      "Category": "Technology",
+      "Sub-Category": "Phones",
+      "total_sales": 450750.88,
+      "total_profit": 93403.88,
+      "units_sold": 606,
+      "margin_pct": 20.72
+    },
+    {
+      "Product Name": "Jabra Evolve2 85",
+      "Category": "Technology",
+      "Sub-Category": "Accessories",
+      "total_sales": 444668.14,
+      "total_profit": 102380.66,
+      "units_sold": 556,
+      "margin_pct": 23.02
+    },
+    {
+      "Product Name": "Sony WH-1000XM5",
+      "Category": "Technology",
+      "Sub-Category": "Copiers",
+      "total_sales": 439926.18,
+      "total_profit": 103178.91,
+      "units_sold": 605,
+      "margin_pct": 23.45
+    },
+    {
+      "Product Name": "Canon imageCLASS MF",
+      "Category": "Technology",
+      "Sub-Category": "Phones",
+      "total_sales": 435858.6,
+      "total_profit": 97980.19,
+      "units_sold": 558,
+      "margin_pct": 22.48
+    },
+    {
+      "Product Name": "Logitech MX Keys",
+      "Category": "Technology",
+      "Sub-Category": "Accessories",
+      "total_sales": 433897.81,
+      "total_profit": 103550.24,
+      "units_sold": 591,
+      "margin_pct": 23.87
+    }
+  ],
+  "regions": [
+    {
+      "Region": "East",
+      "total_sales": 9357535.34,
+      "total_profit": 1497235.18,
+      "profit_margin_pct": 16.0,
+      "num_orders": 2530,
+      "avg_order_value": 3695.71
+    },
+    {
+      "Region": "Central",
+      "total_sales": 9229113.01,
+      "total_profit": 1505493.23,
+      "profit_margin_pct": 16.31,
+      "num_orders": 2499,
+      "avg_order_value": 3693.12
+    },
+    {
+      "Region": "South",
+      "total_sales": 9072624.35,
+      "total_profit": 1379977.48,
+      "profit_margin_pct": 15.21,
+      "num_orders": 2479,
+      "avg_order_value": 3656.84
+    },
+    {
+      "Region": "West",
+      "total_sales": 8841774.0,
+      "total_profit": 1402777.73,
+      "profit_margin_pct": 15.87,
+      "num_orders": 2482,
+      "avg_order_value": 3562.36
+    }
+  ],
+  "monthly": [
+    {
+      "YearMonth": "2020-01",
+      "Year": 2020,
+      "Month": 1,
+      "Month Name": "Jan",
+      "monthly_sales": 820868.11,
+      "monthly_profit": 135613.91,
+      "num_orders": 199
+    },
+    {
+      "YearMonth": "2020-02",
+      "Year": 2020,
+      "Month": 2,
+      "Month Name": "Feb",
+      "monthly_sales": 604000.51,
+      "monthly_profit": 93254.36,
+      "num_orders": 176
+    },
+    {
+      "YearMonth": "2020-03",
+      "Year": 2020,
+      "Month": 3,
+      "Month Name": "Mar",
+      "monthly_sales": 630320.42,
+      "monthly_profit": 97498.45,
+      "num_orders": 200
+    },
+    {
+      "YearMonth": "2020-04",
+      "Year": 2020,
+      "Month": 4,
+      "Month Name": "Apr",
+      "monthly_sales": 837433.39,
+      "monthly_profit": 135170.45,
+      "num_orders": 233
+    },
+    {
+      "YearMonth": "2020-05",
+      "Year": 2020,
+      "Month": 5,
+      "Month Name": "May",
+      "monthly_sales": 754449.51,
+      "monthly_profit": 108129.36,
+      "num_orders": 192
+    },
+    {
+      "YearMonth": "2020-06",
+      "Year": 2020,
+      "Month": 6,
+      "Month Name": "Jun",
+      "monthly_sales": 971508.24,
+      "monthly_profit": 150737.91,
+      "num_orders": 218
+    },
+    {
+      "YearMonth": "2020-07",
+      "Year": 2020,
+      "Month": 7,
+      "Month Name": "Jul",
+      "monthly_sales": 771111.07,
+      "monthly_profit": 128029.39,
+      "num_orders": 219
+    },
+    {
+      "YearMonth": "2020-08",
+      "Year": 2020,
+      "Month": 8,
+      "Month Name": "Aug",
+      "monthly_sales": 703241.25,
+      "monthly_profit": 101485.31,
+      "num_orders": 207
+    },
+    {
+      "YearMonth": "2020-09",
+      "Year": 2020,
+      "Month": 9,
+      "Month Name": "Sep",
+      "monthly_sales": 732526.95,
+      "monthly_profit": 125846.23,
+      "num_orders": 204
+    },
+    {
+      "YearMonth": "2020-10",
+      "Year": 2020,
+      "Month": 10,
+      "Month Name": "Oct",
+      "monthly_sales": 884966.63,
+      "monthly_profit": 149454.49,
+      "num_orders": 210
+    },
+    {
+      "YearMonth": "2020-11",
+      "Year": 2020,
+      "Month": 11,
+      "Month Name": "Nov",
+      "monthly_sales": 848692.82,
+      "monthly_profit": 148539.87,
+      "num_orders": 221
+    },
+    {
+      "YearMonth": "2020-12",
+      "Year": 2020,
+      "Month": 12,
+      "Month Name": "Dec",
+      "monthly_sales": 856454.51,
+      "monthly_profit": 128928.41,
+      "num_orders": 216
+    },
+    {
+      "YearMonth": "2021-01",
+      "Year": 2021,
+      "Month": 1,
+      "Month Name": "Jan",
+      "monthly_sales": 676309.24,
+      "monthly_profit": 130962.62,
+      "num_orders": 184
+    },
+    {
+      "YearMonth": "2021-02",
+      "Year": 2021,
+      "Month": 2,
+      "Month Name": "Feb",
+      "monthly_sales": 651540.77,
+      "monthly_profit": 99787.7,
+      "num_orders": 188
+    },
+    {
+      "YearMonth": "2021-03",
+      "Year": 2021,
+      "Month": 3,
+      "Month Name": "Mar",
+      "monthly_sales": 808785.7,
+      "monthly_profit": 130959.44,
+      "num_orders": 198
+    },
+    {
+      "YearMonth": "2021-04",
+      "Year": 2021,
+      "Month": 4,
+      "Month Name": "Apr",
+      "monthly_sales": 758100.16,
+      "monthly_profit": 126396.73,
+      "num_orders": 217
+    },
+    {
+      "YearMonth": "2021-05",
+      "Year": 2021,
+      "Month": 5,
+      "Month Name": "May",
+      "monthly_sales": 1000777.07,
+      "monthly_profit": 162145.05,
+      "num_orders": 229
+    },
+    {
+      "YearMonth": "2021-06",
+      "Year": 2021,
+      "Month": 6,
+      "Month Name": "Jun",
+      "monthly_sales": 601135.48,
+      "monthly_profit": 90997.24,
+      "num_orders": 185
+    },
+    {
+      "YearMonth": "2021-07",
+      "Year": 2021,
+      "Month": 7,
+      "Month Name": "Jul",
+      "monthly_sales": 763595.42,
+      "monthly_profit": 122506.83,
+      "num_orders": 211
+    },
+    {
+      "YearMonth": "2021-08",
+      "Year": 2021,
+      "Month": 8,
+      "Month Name": "Aug",
+      "monthly_sales": 683295.59,
+      "monthly_profit": 106382.92,
+      "num_orders": 211
+    },
+    {
+      "YearMonth": "2021-09",
+      "Year": 2021,
+      "Month": 9,
+      "Month Name": "Sep",
+      "monthly_sales": 781369.44,
+      "monthly_profit": 148997.86,
+      "num_orders": 206
+    },
+    {
+      "YearMonth": "2021-10",
+      "Year": 2021,
+      "Month": 10,
+      "Month Name": "Oct",
+      "monthly_sales": 739111.76,
+      "monthly_profit": 107032.62,
+      "num_orders": 208
+    },
+    {
+      "YearMonth": "2021-11",
+      "Year": 2021,
+      "Month": 11,
+      "Month Name": "Nov",
+      "monthly_sales": 795698.51,
+      "monthly_profit": 128491.82,
+      "num_orders": 193
+    },
+    {
+      "YearMonth": "2021-12",
+      "Year": 2021,
+      "Month": 12,
+      "Month Name": "Dec",
+      "monthly_sales": 779161.83,
+      "monthly_profit": 127438.65,
+      "num_orders": 200
+    },
+    {
+      "YearMonth": "2022-01",
+      "Year": 2022,
+      "Month": 1,
+      "Month Name": "Jan",
+      "monthly_sales": 758119.79,
+      "monthly_profit": 116049.17,
+      "num_orders": 227
+    },
+    {
+      "YearMonth": "2022-02",
+      "Year": 2022,
+      "Month": 2,
+      "Month Name": "Feb",
+      "monthly_sales": 682842.39,
+      "monthly_profit": 102180.06,
+      "num_orders": 185
+    },
+    {
+      "YearMonth": "2022-03",
+      "Year": 2022,
+      "Month": 3,
+      "Month Name": "Mar",
+      "monthly_sales": 657849.83,
+      "monthly_profit": 110030.24,
+      "num_orders": 225
+    },
+    {
+      "YearMonth": "2022-04",
+      "Year": 2022,
+      "Month": 4,
+      "Month Name": "Apr",
+      "monthly_sales": 673250.17,
+      "monthly_profit": 107498.77,
+      "num_orders": 196
+    },
+    {
+      "YearMonth": "2022-05",
+      "Year": 2022,
+      "Month": 5,
+      "Month Name": "May",
+      "monthly_sales": 834667.1,
+      "monthly_profit": 120676.47,
+      "num_orders": 240
+    },
+    {
+      "YearMonth": "2022-06",
+      "Year": 2022,
+      "Month": 6,
+      "Month Name": "Jun",
+      "monthly_sales": 838209.08,
+      "monthly_profit": 133393.92,
+      "num_orders": 219
+    },
+    {
+      "YearMonth": "2022-07",
+      "Year": 2022,
+      "Month": 7,
+      "Month Name": "Jul",
+      "monthly_sales": 606948.83,
+      "monthly_profit": 97701.98,
+      "num_orders": 183
+    },
+    {
+      "YearMonth": "2022-08",
+      "Year": 2022,
+      "Month": 8,
+      "Month Name": "Aug",
+      "monthly_sales": 822201.29,
+      "monthly_profit": 104414.16,
+      "num_orders": 213
+    },
+    {
+      "YearMonth": "2022-09",
+      "Year": 2022,
+      "Month": 9,
+      "Month Name": "Sep",
+      "monthly_sales": 864379.13,
+      "monthly_profit": 126721.62,
+      "num_orders": 221
+    },
+    {
+      "YearMonth": "2022-10",
+      "Year": 2022,
+      "Month": 10,
+      "Month Name": "Oct",
+      "monthly_sales": 649521.29,
+      "monthly_profit": 103331.84,
+      "num_orders": 195
+    },
+    {
+      "YearMonth": "2022-11",
+      "Year": 2022,
+      "Month": 11,
+      "Month Name": "Nov",
+      "monthly_sales": 818959.73,
+      "monthly_profit": 121285.46,
+      "num_orders": 194
+    },
+    {
+      "YearMonth": "2022-12",
+      "Year": 2022,
+      "Month": 12,
+      "Month Name": "Dec",
+      "monthly_sales": 755791.81,
+      "monthly_profit": 128004.77,
+      "num_orders": 202
+    },
+    {
+      "YearMonth": "2023-01",
+      "Year": 2023,
+      "Month": 1,
+      "Month Name": "Jan",
+      "monthly_sales": 808912.15,
+      "monthly_profit": 119898.81,
+      "num_orders": 208
+    },
+    {
+      "YearMonth": "2023-02",
+      "Year": 2023,
+      "Month": 2,
+      "Month Name": "Feb",
+      "monthly_sales": 717290.88,
+      "monthly_profit": 98124.24,
+      "num_orders": 186
+    },
+    {
+      "YearMonth": "2023-03",
+      "Year": 2023,
+      "Month": 3,
+      "Month Name": "Mar",
+      "monthly_sales": 830115.03,
+      "monthly_profit": 132971.03,
+      "num_orders": 240
+    },
+    {
+      "YearMonth": "2023-04",
+      "Year": 2023,
+      "Month": 4,
+      "Month Name": "Apr",
+      "monthly_sales": 584376.07,
+      "monthly_profit": 80581.88,
+      "num_orders": 196
+    },
+    {
+      "YearMonth": "2023-05",
+      "Year": 2023,
+      "Month": 5,
+      "Month Name": "May",
+      "monthly_sales": 817165.88,
+      "monthly_profit": 132586.14,
+      "num_orders": 218
+    },
+    {
+      "YearMonth": "2023-06",
+      "Year": 2023,
+      "Month": 6,
+      "Month Name": "Jun",
+      "monthly_sales": 779937.55,
+      "monthly_profit": 134924.58,
+      "num_orders": 201
+    },
+    {
+      "YearMonth": "2023-07",
+      "Year": 2023,
+      "Month": 7,
+      "Month Name": "Jul",
+      "monthly_sales": 754525.97,
+      "monthly_profit": 137613.96,
+      "num_orders": 226
+    },
+    {
+      "YearMonth": "2023-08",
+      "Year": 2023,
+      "Month": 8,
+      "Month Name": "Aug",
+      "monthly_sales": 740080.55,
+      "monthly_profit": 114559.4,
+      "num_orders": 214
+    },
+    {
+      "YearMonth": "2023-09",
+      "Year": 2023,
+      "Month": 9,
+      "Month Name": "Sep",
+      "monthly_sales": 756377.98,
+      "monthly_profit": 121535.84,
+      "num_orders": 197
+    },
+    {
+      "YearMonth": "2023-10",
+      "Year": 2023,
+      "Month": 10,
+      "Month Name": "Oct",
+      "monthly_sales": 740498.28,
+      "monthly_profit": 109879.06,
+      "num_orders": 219
+    },
+    {
+      "YearMonth": "2023-11",
+      "Year": 2023,
+      "Month": 11,
+      "Month Name": "Nov",
+      "monthly_sales": 822076.78,
+      "monthly_profit": 127524.66,
+      "num_orders": 238
+    },
+    {
+      "YearMonth": "2023-12",
+      "Year": 2023,
+      "Month": 12,
+      "Month Name": "Dec",
+      "monthly_sales": 732494.76,
+      "monthly_profit": 119207.94,
+      "num_orders": 225
+    }
+  ],
+  "categories": [
+    {
+      "Category": "Furniture",
+      "Sub-Category": "Bookcases",
+      "total_sales": 4203041.34,
+      "total_profit": 293884.05,
+      "profit_margin_pct": 6.99,
+      "units_sold": 6304
+    },
+    {
+      "Category": "Furniture",
+      "Sub-Category": "Furnishings",
+      "total_sales": 3980239.36,
+      "total_profit": 301030.37,
+      "profit_margin_pct": 7.56,
+      "units_sold": 6244
+    },
+    {
+      "Category": "Furniture",
+      "Sub-Category": "Tables",
+      "total_sales": 3930401.39,
+      "total_profit": 249056.87,
+      "profit_margin_pct": 6.34,
+      "units_sold": 6273
+    },
+    {
+      "Category": "Furniture",
+      "Sub-Category": "Chairs",
+      "total_sales": 3787246.54,
+      "total_profit": 304505.47,
+      "profit_margin_pct": 8.04,
+      "units_sold": 6180
+    },
+    {
+      "Category": "Office Supplies",
+      "Sub-Category": "Fasteners",
+      "total_sales": 302815.82,
+      "total_profit": 70817.73,
+      "profit_margin_pct": 23.39,
+      "units_sold": 3672
+    },
+    {
+      "Category": "Office Supplies",
+      "Sub-Category": "Art",
+      "total_sales": 300646.34,
+      "total_profit": 66490.64,
+      "profit_margin_pct": 22.12,
+      "units_sold": 3744
+    },
+    {
+      "Category": "Office Supplies",
+      "Sub-Category": "Envelopes",
+      "total_sales": 300104.71,
+      "total_profit": 65615.54,
+      "profit_margin_pct": 21.86,
+      "units_sold": 3609
+    },
+    {
+      "Category": "Office Supplies",
+      "Sub-Category": "Labels",
+      "total_sales": 296498.99,
+      "total_profit": 69633.3,
+      "profit_margin_pct": 23.49,
+      "units_sold": 3397
+    },
+    {
+      "Category": "Office Supplies",
+      "Sub-Category": "Paper",
+      "total_sales": 293817.36,
+      "total_profit": 66132.62,
+      "profit_margin_pct": 22.51,
+      "units_sold": 3436
+    },
+    {
+      "Category": "Office Supplies",
+      "Sub-Category": "Binders",
+      "total_sales": 283511.77,
+      "total_profit": 60436.11,
+      "profit_margin_pct": 21.32,
+      "units_sold": 3539
+    },
+    {
+      "Category": "Office Supplies",
+      "Sub-Category": "Storage",
+      "total_sales": 266348.87,
+      "total_profit": 63765.67,
+      "profit_margin_pct": 23.94,
+      "units_sold": 3291
+    },
+    {
+      "Category": "Technology",
+      "Sub-Category": "Phones",
+      "total_sales": 4744896.07,
+      "total_profit": 1066660.35,
+      "profit_margin_pct": 22.48,
+      "units_sold": 6448
+    },
+    {
+      "Category": "Technology",
+      "Sub-Category": "Accessories",
+      "total_sales": 4648407.87,
+      "total_profit": 1062051.66,
+      "profit_margin_pct": 22.85,
+      "units_sold": 6243
+    },
+    {
+      "Category": "Technology",
+      "Sub-Category": "Computers",
+      "total_sales": 4595373.38,
+      "total_profit": 1034376.03,
+      "profit_margin_pct": 22.51,
+      "units_sold": 6300
+    },
+    {
+      "Category": "Technology",
+      "Sub-Category": "Copiers",
+      "total_sales": 4567696.89,
+      "total_profit": 1011027.21,
+      "profit_margin_pct": 22.13,
+      "units_sold": 6178
+    }
+  ],
+  "yoy": [
+    {
+      "Year": 2020,
+      "annual_sales": 9415573.41,
+      "annual_profit": 1502688.14,
+      "prev_year_sales": NaN,
+      "yoy_growth_pct": NaN
+    },
+    {
+      "Year": 2021,
+      "annual_sales": 9038880.97,
+      "annual_profit": 1482099.48,
+      "prev_year_sales": 9415573.41,
+      "yoy_growth_pct": -4.0
+    },
+    {
+      "Year": 2022,
+      "annual_sales": 8962740.44,
+      "annual_profit": 1371288.46,
+      "prev_year_sales": 9038880.97,
+      "yoy_growth_pct": -0.84
+    },
+    {
+      "Year": 2023,
+      "annual_sales": 9083851.88,
+      "annual_profit": 1429407.54,
+      "prev_year_sales": 8962740.44,
+      "yoy_growth_pct": 1.35
+    }
+  ],
+  "states": [
+    {
+      "State": "Florida",
+      "Region": "East",
+      "total_sales": 1985194.09,
+      "total_profit": 301363.36,
+      "num_orders": 532
+    },
+    {
+      "State": "Ohio",
+      "Region": "Central",
+      "total_sales": 1950086.32,
+      "total_profit": 341110.86,
+      "num_orders": 467
+    },
+    {
+      "State": "New York",
+      "Region": "East",
+      "total_sales": 1908135.7,
+      "total_profit": 317476.44,
+      "num_orders": 502
+    },
+    {
+      "State": "Texas",
+      "Region": "Central",
+      "total_sales": 1894547.09,
+      "total_profit": 301408.07,
+      "num_orders": 511
+    },
+    {
+      "State": "Georgia",
+      "Region": "South",
+      "total_sales": 1889387.03,
+      "total_profit": 287082.82,
+      "num_orders": 476
+    },
+    {
+      "State": "Michigan",
+      "Region": "Central",
+      "total_sales": 1883701.5,
+      "total_profit": 310177.34,
+      "num_orders": 502
+    },
+    {
+      "State": "Tennessee",
+      "Region": "South",
+      "total_sales": 1868440.48,
+      "total_profit": 280334.8,
+      "num_orders": 521
+    },
+    {
+      "State": "Virginia",
+      "Region": "East",
+      "total_sales": 1854019.81,
+      "total_profit": 321146.39,
+      "num_orders": 534
+    },
+    {
+      "State": "Pennsylvania",
+      "Region": "East",
+      "total_sales": 1851767.01,
+      "total_profit": 292236.07,
+      "num_orders": 495
+    },
+    {
+      "State": "Alabama",
+      "Region": "South",
+      "total_sales": 1826621.88,
+      "total_profit": 269639.85,
+      "num_orders": 522
+    },
+    {
+      "State": "Oregon",
+      "Region": "West",
+      "total_sales": 1823734.54,
+      "total_profit": 297558.98,
+      "num_orders": 515
+    },
+    {
+      "State": "Minnesota",
+      "Region": "Central",
+      "total_sales": 1802122.08,
+      "total_profit": 293848.58,
+      "num_orders": 526
+    },
+    {
+      "State": "California",
+      "Region": "West",
+      "total_sales": 1793078.94,
+      "total_profit": 271553.65,
+      "num_orders": 500
+    },
+    {
+      "State": "Nevada",
+      "Region": "West",
+      "total_sales": 1778197.57,
+      "total_profit": 270180.78,
+      "num_orders": 500
+    },
+    {
+      "State": "New Jersey",
+      "Region": "East",
+      "total_sales": 1758418.73,
+      "total_profit": 265012.92,
+      "num_orders": 468
+    },
+    {
+      "State": "North Carolina",
+      "Region": "South",
+      "total_sales": 1755886.64,
+      "total_profit": 290454.39,
+      "num_orders": 494
+    },
+    {
+      "State": "Arizona",
+      "Region": "West",
+      "total_sales": 1745072.99,
+      "total_profit": 285600.24,
+      "num_orders": 487
+    },
+    {
+      "State": "Louisiana",
+      "Region": "South",
+      "total_sales": 1732288.32,
+      "total_profit": 252465.62,
+      "num_orders": 467
+    },
+    {
+      "State": "Washington",
+      "Region": "West",
+      "total_sales": 1701689.96,
+      "total_profit": 277884.08,
+      "num_orders": 480
+    },
+    {
+      "State": "Illinois",
+      "Region": "Central",
+      "total_sales": 1698656.02,
+      "total_profit": 258948.38,
+      "num_orders": 493
+    }
+  ]
+}

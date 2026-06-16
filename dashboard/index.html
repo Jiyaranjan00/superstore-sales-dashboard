@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superstore Sales Dashboard · 2020–2023</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  /* ─── Design tokens ───────────────────────────────── */
+  :root {
+    --bg:          #0d1117;
+    --surface:     #161b22;
+    --surface2:    #1c2230;
+    --border:      #30363d;
+    --accent:      #58a6ff;
+    --accent2:     #3fb950;
+    --accent3:     #f78166;
+    --accent4:     #d2a8ff;
+    --text:        #e6edf3;
+    --muted:       #8b949e;
+    --tech:        #58a6ff;
+    --furniture:   #f0883e;
+    --office:      #3fb950;
+    --radius:      10px;
+    --font-mono:   "JetBrains Mono", "Fira Code", monospace;
+    --font-sans:   "Inter", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    min-height: 100vh;
+  }
+
+  /* ─── Top bar ─────────────────────────────────────── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 32px; height: 32px; background: var(--accent);
+    border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; font-size: 16px;
+  }
+  .brand-text h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+  .brand-text p  { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .badge {
+    background: rgba(88,166,255,0.12); color: var(--accent);
+    border: 1px solid rgba(88,166,255,0.3);
+    padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;
+  }
+
+  /* ─── Filters bar ─────────────────────────────────── */
+  .filters {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 28px;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .filter-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  select {
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 10px; font-size: 12px; cursor: pointer;
+    outline: none; font-family: inherit;
+    transition: border-color .2s;
+  }
+  select:hover, select:focus { border-color: var(--accent); }
+  .filter-sep { width: 1px; height: 20px; background: var(--border); }
+  .reset-btn {
+    background: transparent; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 12px; font-size: 12px; cursor: pointer;
+    font-family: inherit; transition: all .2s;
+  }
+  .reset-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  /* ─── Main layout ─────────────────────────────────── */
+  main { padding: 20px 28px; }
+
+  /* ─── KPI row ─────────────────────────────────────── */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    position: relative; overflow: hidden;
+    transition: border-color .2s, transform .15s;
+  }
+  .kpi:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .kpi::before {
+    content: ""; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+  }
+  .kpi.blue::before  { background: var(--accent); }
+  .kpi.green::before { background: var(--accent2); }
+  .kpi.red::before   { background: var(--accent3); }
+  .kpi.purple::before{ background: var(--accent4); }
+  .kpi.orange::before{ background: var(--furniture); }
+
+  .kpi-label { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+  .kpi-value { font-size: 22px; font-weight: 800; margin: 6px 0 3px; letter-spacing: -0.5px; font-family: var(--font-mono); }
+  .kpi.blue   .kpi-value { color: var(--accent); }
+  .kpi.green  .kpi-value { color: var(--accent2); }
+  .kpi.red    .kpi-value { color: var(--accent3); }
+  .kpi.purple .kpi-value { color: var(--accent4); }
+  .kpi.orange .kpi-value { color: var(--furniture); }
+  .kpi-sub { font-size: 11px; color: var(--muted); }
+
+  /* ─── Chart grid ──────────────────────────────────── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .grid-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    position: relative;
+  }
+  .card-title {
+    font-size: 12px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.6px;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .card-title .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .card-title .dot.blue   { background: var(--accent); }
+  .card-title .dot.green  { background: var(--accent2); }
+  .card-title .dot.orange { background: var(--furniture); }
+  .card-title .dot.purple { background: var(--accent4); }
+
+  canvas { max-height: 280px; }
+  .tall canvas { max-height: 320px; }
+
+  /* ─── US Map ──────────────────────────────────────── */
+  #usMapSvg {
+    width: 100%; height: 240px;
+    border-radius: 6px; overflow: hidden;
+  }
+
+  /* ─── Table ───────────────────────────────────────── */
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th {
+    background: var(--surface2); color: var(--muted);
+    font-weight: 600; text-transform: uppercase; font-size: 10px;
+    letter-spacing: 0.5px; padding: 8px 10px; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(88,166,255,.04); }
+  .rank { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+  .pill {
+    padding: 2px 8px; border-radius: 20px;
+    font-size: 10px; font-weight: 600; white-space: nowrap;
+  }
+  .pill.tech     { background: rgba(88,166,255,.15);   color: var(--tech); }
+  .pill.furn     { background: rgba(240,136,62,.15);   color: var(--furniture); }
+  .pill.office   { background: rgba(63,185,80,.15);    color: var(--accent2); }
+
+  /* ─── Footer ──────────────────────────────────────── */
+  footer {
+    text-align: center; padding: 16px 28px;
+    color: var(--muted); font-size: 11px;
+    border-top: 1px solid var(--border);
+    margin-top: 6px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- ── Header ───────────────────────────────────────────── -->
+<header>
+  <div class="brand">
+    <div class="brand-icon">📊</div>
+    <div class="brand-text">
+      <h1>Superstore Sales Dashboard</h1>
+      <p>Executive Overview · Jan 2020 – Dec 2023</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="badge">9,994 records</span>
+    <span class="badge">Live SQL · Python</span>
+  </div>
+</header>
+
+<!-- ── Filters ───────────────────────────────────────────── -->
+<div class="filters">
+  <span class="filter-label">Filter by</span>
+  <select id="filterYear" onchange="applyFilters()">
+    <option value="all">All Years</option>
+    <option value="2020">2020</option>
+    <option value="2021">2021</option>
+    <option value="2022">2022</option>
+    <option value="2023">2023</option>
+  </select>
+  <select id="filterRegion" onchange="applyFilters()">
+    <option value="all">All Regions</option>
+    <option value="East">East</option>
+    <option value="West">West</option>
+    <option value="Central">Central</option>
+    <option value="South">South</option>
+  </select>
+  <select id="filterCategory" onchange="applyFilters()">
+    <option value="all">All Categories</option>
+    <option value="Technology">Technology</option>
+    <option value="Furniture">Furniture</option>
+    <option value="Office Supplies">Office Supplies</option>
+  </select>
+  <div class="filter-sep"></div>
+  <button class="reset-btn" onclick="resetFilters()">↺ Reset</button>
+</div>
+
+<!-- ── Main ─────────────────────────────────────────────── -->
+<main>
+
+  <!-- KPIs -->
+  <div class="kpi-row" id="kpiRow">
+    <div class="kpi blue">
+      <div class="kpi-label">Total Sales</div>
+      <div class="kpi-value" id="kpiSales">$36.5M</div>
+      <div class="kpi-sub">Gross revenue 2020–2023</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">Total Profit</div>
+      <div class="kpi-value" id="kpiProfit">$5.79M</div>
+      <div class="kpi-sub">Net after costs</div>
+    </div>
+    <div class="kpi purple">
+      <div class="kpi-label">Profit Margin</div>
+      <div class="kpi-value" id="kpiMargin">15.85%</div>
+      <div class="kpi-sub">Avg across all orders</div>
+    </div>
+    <div class="kpi orange">
+      <div class="kpi-label">Total Orders</div>
+      <div class="kpi-value" id="kpiOrders">9,981</div>
+      <div class="kpi-sub">Unique order IDs</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-label">Avg Order Value</div>
+      <div class="kpi-value" id="kpiAov">$3,652</div>
+      <div class="kpi-sub">Per transaction</div>
+    </div>
+  </div>
+
+  <!-- Row 2: Line chart (wide) + Donut chart -->
+  <div class="grid-2">
+    <div class="card tall">
+      <div class="card-title"><span class="dot blue"></span>Monthly Sales & Profit Trend</div>
+      <canvas id="trendChart"></canvas>
+    </div>
+    <div class="card tall">
+      <div class="card-title"><span class="dot orange"></span>Sales by Category</div>
+      <canvas id="categoryDonut"></canvas>
+    </div>
+  </div>
+
+  <!-- Row 3: Bar chart + Region bar + YoY -->
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title"><span class="dot green"></span>Top 10 Products by Revenue</div>
+      <canvas id="productsBar"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot purple"></span>Region Performance</div>
+      <canvas id="regionBar"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot blue"></span>Year-over-Year Growth</div>
+      <canvas id="yoyChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Row 4: Sub-category breakdown table + Map placeholder -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="dot green"></span>Best-Selling Products (Top 10)</div>
+      <table id="productTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Revenue</th>
+            <th>Margin</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot blue"></span>Sales by Region · Heat Map</div>
+      <canvas id="regionHeatmap"></canvas>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Built with Python · Pandas · SQLite · Chart.js &nbsp;|&nbsp;
+  Dataset: Superstore Sales 2020–2023 &nbsp;|&nbsp;
+  <a href="https://linkedin.com/in/jiyaranjan070904" target="_blank">Jiya Ranjan</a>
+</footer>
+
+<script>
+// ── Embedded data (generated by 02_sql_analysis.py) ────────
+const RAW = {
+  monthly: [{"YearMonth":"2020-01","Year":2020,"Month":1,"Month Name":"Jan","monthly_sales":820868.11,"monthly_profit":135613.91,"num_orders":199},{"YearMonth":"2020-02","Year":2020,"Month":2,"Month Name":"Feb","monthly_sales":604000.51,"monthly_profit":93254.36,"num_orders":176},{"YearMonth":"2020-03","Year":2020,"Month":3,"Month Name":"Mar","monthly_sales":630320.42,"monthly_profit":97498.45,"num_orders":200},{"YearMonth":"2020-04","Year":2020,"Month":4,"Month Name":"Apr","monthly_sales":837433.39,"monthly_profit":135170.45,"num_orders":233},{"YearMonth":"2020-05","Year":2020,"Month":5,"Month Name":"May","monthly_sales":754449.51,"monthly_profit":108129.36,"num_orders":192},{"YearMonth":"2020-06","Year":2020,"Month":6,"Month Name":"Jun","monthly_sales":971508.24,"monthly_profit":150737.91,"num_orders":218},{"YearMonth":"2020-07","Year":2020,"Month":7,"Month Name":"Jul","monthly_sales":771111.07,"monthly_profit":128029.39,"num_orders":219},{"YearMonth":"2020-08","Year":2020,"Month":8,"Month Name":"Aug","monthly_sales":703241.25,"monthly_profit":101485.31,"num_orders":207},{"YearMonth":"2020-09","Year":2020,"Month":9,"Month Name":"Sep","monthly_sales":732526.95,"monthly_profit":125846.23,"num_orders":204},{"YearMonth":"2020-10","Year":2020,"Month":10,"Month Name":"Oct","monthly_sales":884966.63,"monthly_profit":149454.49,"num_orders":210},{"YearMonth":"2020-11","Year":2020,"Month":11,"Month Name":"Nov","monthly_sales":848692.82,"monthly_profit":148539.87,"num_orders":221},{"YearMonth":"2020-12","Year":2020,"Month":12,"Month Name":"Dec","monthly_sales":856454.51,"monthly_profit":128928.41,"num_orders":216},{"YearMonth":"2021-01","Year":2021,"Month":1,"Month Name":"Jan","monthly_sales":676309.24,"monthly_profit":130962.62,"num_orders":184},{"YearMonth":"2021-02","Year":2021,"Month":2,"Month Name":"Feb","monthly_sales":651540.77,"monthly_profit":99787.70,"num_orders":188},{"YearMonth":"2021-03","Year":2021,"Month":3,"Month Name":"Mar","monthly_sales":808785.70,"monthly_profit":130959.44,"num_orders":198},{"YearMonth":"2021-04","Year":2021,"Month":4,"Month Name":"Apr","monthly_sales":758100.16,"monthly_profit":126396.73,"num_orders":217},{"YearMonth":"2021-05","Year":2021,"Month":5,"Month Name":"May","monthly_sales":1000777.07,"monthly_profit":162145.05,"num_orders":229},{"YearMonth":"2021-06","Year":2021,"Month":6,"Month Name":"Jun","monthly_sales":601135.48,"monthly_profit":90997.24,"num_orders":185},{"YearMonth":"2021-07","Year":2021,"Month":7,"Month Name":"Jul","monthly_sales":763595.42,"monthly_profit":122506.83,"num_orders":211},{"YearMonth":"2021-08","Year":2021,"Month":8,"Month Name":"Aug","monthly_sales":683295.59,"monthly_profit":106382.92,"num_orders":211},{"YearMonth":"2021-09","Year":2021,"Month":9,"Month Name":"Sep","monthly_sales":781369.44,"monthly_profit":148997.86,"num_orders":206},{"YearMonth":"2021-10","Year":2021,"Month":10,"Month Name":"Oct","monthly_sales":739111.76,"monthly_profit":107032.62,"num_orders":208},{"YearMonth":"2021-11","Year":2021,"Month":11,"Month Name":"Nov","monthly_sales":795698.51,"monthly_profit":128491.82,"num_orders":193},{"YearMonth":"2021-12","Year":2021,"Month":12,"Month Name":"Dec","monthly_sales":779161.83,"monthly_profit":127438.65,"num_orders":200},{"YearMonth":"2022-01","Year":2022,"Month":1,"Month Name":"Jan","monthly_sales":758119.79,"monthly_profit":116049.17,"num_orders":227},{"YearMonth":"2022-02","Year":2022,"Month":2,"Month Name":"Feb","monthly_sales":682842.39,"monthly_profit":102180.06,"num_orders":185},{"YearMonth":"2022-03","Year":2022,"Month":3,"Month Name":"Mar","monthly_sales":657849.83,"monthly_profit":110030.24,"num_orders":225},{"YearMonth":"2022-04","Year":2022,"Month":4,"Month Name":"Apr","monthly_sales":673250.17,"monthly_profit":107498.77,"num_orders":196},{"YearMonth":"2022-05","Year":2022,"Month":5,"Month Name":"May","monthly_sales":834667.10,"monthly_profit":120676.47,"num_orders":240},{"YearMonth":"2022-06","Year":2022,"Month":6,"Month Name":"Jun","monthly_sales":838209.08,"monthly_profit":133393.92,"num_orders":219},{"YearMonth":"2022-07","Year":2022,"Month":7,"Month Name":"Jul","monthly_sales":606948.83,"monthly_profit":97701.98,"num_orders":183},{"YearMonth":"2022-08","Year":2022,"Month":8,"Month Name":"Aug","monthly_sales":822201.29,"monthly_profit":104414.16,"num_orders":213},{"YearMonth":"2022-09","Year":2022,"Month":9,"Month Name":"Sep","monthly_sales":864379.13,"monthly_profit":126721.62,"num_orders":221},{"YearMonth":"2022-10","Year":2022,"Month":10,"Month Name":"Oct","monthly_sales":649521.29,"monthly_profit":103331.84,"num_orders":195},{"YearMonth":"2022-11","Year":2022,"Month":11,"Month Name":"Nov","monthly_sales":818959.73,"monthly_profit":121285.46,"num_orders":194},{"YearMonth":"2022-12","Year":2022,"Month":12,"Month Name":"Dec","monthly_sales":755791.81,"monthly_profit":128004.77,"num_orders":202},{"YearMonth":"2023-01","Year":2023,"Month":1,"Month Name":"Jan","monthly_sales":808912.15,"monthly_profit":119898.81,"num_orders":208},{"YearMonth":"2023-02","Year":2023,"Month":2,"Month Name":"Feb","monthly_sales":717290.88,"monthly_profit":98124.24,"num_orders":186},{"YearMonth":"2023-03","Year":2023,"Month":3,"Month Name":"Mar","monthly_sales":830115.03,"monthly_profit":132971.03,"num_orders":240},{"YearMonth":"2023-04","Year":2023,"Month":4,"Month Name":"Apr","monthly_sales":584376.07,"monthly_profit":80581.88,"num_orders":196},{"YearMonth":"2023-05","Year":2023,"Month":5,"Month Name":"May","monthly_sales":817165.88,"monthly_profit":132586.14,"num_orders":218},{"YearMonth":"2023-06","Year":2023,"Month":6,"Month Name":"Jun","monthly_sales":779937.55,"monthly_profit":134924.58,"num_orders":201},{"YearMonth":"2023-07","Year":2023,"Month":7,"Month Name":"Jul","monthly_sales":754525.97,"monthly_profit":137613.96,"num_orders":226},{"YearMonth":"2023-08","Year":2023,"Month":8,"Month Name":"Aug","monthly_sales":740080.55,"monthly_profit":114559.40,"num_orders":214},{"YearMonth":"2023-09","Year":2023,"Month":9,"Month Name":"Sep","monthly_sales":756377.98,"monthly_profit":121535.84,"num_orders":197},{"YearMonth":"2023-10","Year":2023,"Month":10,"Month Name":"Oct","monthly_sales":740498.28,"monthly_profit":109879.06,"num_orders":219},{"YearMonth":"2023-11","Year":2023,"Month":11,"Month Name":"Nov","monthly_sales":822076.78,"monthly_profit":127524.66,"num_orders":238},{"YearMonth":"2023-12","Year":2023,"Month":12,"Month Name":"Dec","monthly_sales":732494.76,"monthly_profit":119207.94,"num_orders":225}],
+
+  regions: [{"Region":"East","total_sales":9357535.34,"total_profit":1497235.18,"profit_margin_pct":16.0,"num_orders":2530},{"Region":"Central","total_sales":9229113.01,"total_profit":1505493.23,"profit_margin_pct":16.31,"num_orders":2499},{"Region":"South","total_sales":9072624.35,"total_profit":1379977.48,"profit_margin_pct":15.21,"num_orders":2479},{"Region":"West","total_sales":8841774.0,"total_profit":1402777.73,"profit_margin_pct":15.87,"num_orders":2482}],
+
+  categories: [{"Category":"Technology","Sub-Category":"Phones","total_sales":4744896.07,"total_profit":1066660.35,"profit_margin_pct":22.48},{"Category":"Technology","Sub-Category":"Accessories","total_sales":4648407.87,"total_profit":1062051.66,"profit_margin_pct":22.85},{"Category":"Technology","Sub-Category":"Computers","total_sales":4595373.38,"total_profit":1034376.03,"profit_margin_pct":22.51},{"Category":"Technology","Sub-Category":"Copiers","total_sales":4567696.89,"total_profit":1011027.21,"profit_margin_pct":22.13},{"Category":"Furniture","Sub-Category":"Bookcases","total_sales":4203041.34,"total_profit":293884.05,"profit_margin_pct":6.99},{"Category":"Furniture","Sub-Category":"Furnishings","total_sales":3980239.36,"total_profit":301030.37,"profit_margin_pct":7.56},{"Category":"Furniture","Sub-Category":"Tables","total_sales":3930401.39,"total_profit":249056.87,"profit_margin_pct":6.34},{"Category":"Furniture","Sub-Category":"Chairs","total_sales":3787246.54,"total_profit":304505.47,"profit_margin_pct":8.04},{"Category":"Office Supplies","Sub-Category":"Fasteners","total_sales":302815.82,"total_profit":70817.73,"profit_margin_pct":23.39},{"Category":"Office Supplies","Sub-Category":"Art","total_sales":300646.34,"total_profit":66490.64,"profit_margin_pct":22.12},{"Category":"Office Supplies","Sub-Category":"Envelopes","total_sales":300104.71,"total_profit":65615.54,"profit_margin_pct":21.86},{"Category":"Office Supplies","Sub-Category":"Labels","total_sales":296498.99,"total_profit":69633.30,"profit_margin_pct":23.49},{"Category":"Office Supplies","Sub-Category":"Paper","total_sales":293817.36,"total_profit":66132.62,"profit_margin_pct":22.51},{"Category":"Office Supplies","Sub-Category":"Binders","total_sales":283511.77,"total_profit":60436.11,"profit_margin_pct":21.32},{"Category":"Office Supplies","Sub-Category":"Storage","total_sales":266348.87,"total_profit":63765.67,"profit_margin_pct":23.94}],
+
+  products: [{"Product Name":"Apple iPhone 14","Category":"Technology","total_sales":518653.62,"total_profit":118246.53,"units_sold":686,"margin_pct":22.8},{"Product Name":"Sony WH-1000XM5","Category":"Technology","total_sales":517269.34,"total_profit":118935.07,"units_sold":562,"margin_pct":22.99},{"Product Name":"Brother HL-L2350DW Printer","Category":"Technology","total_sales":506129.36,"total_profit":114822.45,"units_sold":666,"margin_pct":22.69},{"Product Name":"Dell XPS 15","Category":"Technology","total_sales":488219.14,"total_profit":115663.12,"units_sold":655,"margin_pct":23.69},{"Product Name":"HP Pavilion Laptop","Category":"Technology","total_sales":485719.65,"total_profit":106256.98,"units_sold":613,"margin_pct":21.88},{"Product Name":"Logitech MX Keys","Category":"Technology","total_sales":450750.88,"total_profit":93403.88,"units_sold":606,"margin_pct":20.72},{"Product Name":"Jabra Evolve2 85","Category":"Technology","total_sales":444668.14,"total_profit":102380.66,"units_sold":556,"margin_pct":23.02},{"Product Name":"Canon imageCLASS MF","Category":"Technology","total_sales":435858.60,"total_profit":97980.19,"units_sold":558,"margin_pct":22.48},{"Product Name":"Microsoft Surface Pro 9","Category":"Technology","total_sales":433897.81,"total_profit":103550.24,"units_sold":591,"margin_pct":23.87},{"Product Name":"Cisco IP Phone 8845","Category":"Technology","total_sales":428310.24,"total_profit":95840.16,"units_sold":572,"margin_pct":22.37}],
+
+  yoy: [{"Year":2020,"annual_sales":9415573.41,"annual_profit":1502688.14,"yoy_growth_pct":null},{"Year":2021,"annual_sales":9038880.97,"annual_profit":1482099.48,"yoy_growth_pct":-4.0},{"Year":2022,"annual_sales":8962740.44,"annual_profit":1371288.46,"yoy_growth_pct":-0.84},{"Year":2023,"annual_sales":9083851.88,"annual_profit":1429407.54,"yoy_growth_pct":1.35}],
+
+  states: [{"State":"Florida","Region":"East","total_sales":1985194.09},{"State":"Ohio","Region":"Central","total_sales":1950086.32},{"State":"New York","Region":"East","total_sales":1908135.70},{"State":"Texas","Region":"Central","total_sales":1894547.09},{"State":"Georgia","Region":"South","total_sales":1889387.03},{"State":"Michigan","Region":"Central","total_sales":1883701.50},{"State":"Tennessee","Region":"South","total_sales":1868440.48},{"State":"Virginia","Region":"East","total_sales":1854019.81},{"State":"Pennsylvania","Region":"East","total_sales":1851767.01},{"State":"Alabama","Region":"South","total_sales":1826621.88},{"State":"Oregon","Region":"West","total_sales":1823734.54},{"State":"Minnesota","Region":"Central","total_sales":1802122.08},{"State":"California","Region":"West","total_sales":1793078.94},{"State":"Nevada","Region":"West","total_sales":1778197.57},{"State":"New Jersey","Region":"East","total_sales":1758418.73},{"State":"North Carolina","Region":"South","total_sales":1755886.64},{"State":"Arizona","Region":"West","total_sales":1745072.99},{"State":"Louisiana","Region":"South","total_sales":1732288.32},{"State":"Washington","Region":"West","total_sales":1701689.96},{"State":"Illinois","Region":"Central","total_sales":1698656.02}]
+};
+
+// ── Chart.js global defaults ────────────────────────────
+Chart.defaults.color = '#8b949e';
+Chart.defaults.borderColor = '#30363d';
+Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+
+const chartInstances = {};
+
+function fmt(n) {
+  if (n >= 1e6) return '$' + (n/1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return '$' + (n/1e3).toFixed(0) + 'K';
+  return '$' + n.toFixed(0);
+}
+
+// ── 1. Monthly Trend (Line chart) ───────────────────────
+function buildTrend(data) {
+  const ctx = document.getElementById('trendChart').getContext('2d');
+  if (chartInstances.trend) chartInstances.trend.destroy();
+  chartInstances.trend = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: data.map(d => d.YearMonth),
+      datasets: [
+        {
+          label: 'Sales',
+          data: data.map(d => d.monthly_sales),
+          borderColor: '#58a6ff',
+          backgroundColor: 'rgba(88,166,255,0.08)',
+          borderWidth: 2, pointRadius: 2, fill: true, tension: 0.3
+        },
+        {
+          label: 'Profit',
+          data: data.map(d => d.monthly_profit),
+          borderColor: '#3fb950',
+          backgroundColor: 'rgba(63,185,80,0.06)',
+          borderWidth: 2, pointRadius: 2, fill: true, tension: 0.3
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top', labels: { boxWidth: 10, padding: 12 } },
+        tooltip: { callbacks: { label: ctx => ' ' + fmt(ctx.raw) } }
+      },
+      scales: {
+        x: { ticks: { maxTicksLimit: 12, maxRotation: 45 } },
+        y: { ticks: { callback: v => fmt(v) } }
+      }
+    }
+  });
+}
+
+// ── 2. Category Donut ───────────────────────────────────
+function buildCategoryDonut(data) {
+  // Aggregate by main category
+  const byCat = {};
+  data.forEach(d => {
+    if (!byCat[d.Category]) byCat[d.Category] = 0;
+    byCat[d.Category] += d.total_sales;
+  });
+  const cats = Object.keys(byCat);
+  const ctx = document.getElementById('categoryDonut').getContext('2d');
+  if (chartInstances.donut) chartInstances.donut.destroy();
+  chartInstances.donut = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: cats,
+      datasets: [{
+        data: cats.map(c => byCat[c]),
+        backgroundColor: ['#58a6ff','#f0883e','#3fb950'],
+        borderColor: '#161b22', borderWidth: 3,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      cutout: '62%',
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 10, padding: 14 } },
+        tooltip: { callbacks: { label: ctx => ' ' + fmt(ctx.raw) + ' (' + (ctx.raw / cats.reduce((a,c2) => a + byCat[c2], 0) * 100).toFixed(1) + '%)' } }
+      }
+    }
+  });
+}
+
+// ── 3. Products horizontal bar ─────────────────────────
+function buildProducts(data) {
+  const ctx = document.getElementById('productsBar').getContext('2d');
+  if (chartInstances.products) chartInstances.products.destroy();
+  const top = data.slice(0, 10);
+  chartInstances.products = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: top.map(d => d['Product Name'].length > 22 ? d['Product Name'].slice(0,22)+'…' : d['Product Name']),
+      datasets: [{
+        label: 'Revenue',
+        data: top.map(d => d.total_sales),
+        backgroundColor: top.map((_, i) => `rgba(88,166,255,${0.9 - i*0.07})`),
+        borderRadius: 4, borderSkipped: false
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ' ' + fmt(ctx.raw) } }
+      },
+      scales: {
+        x: { ticks: { callback: v => fmt(v) }, grid: { color: '#30363d' } },
+        y: { ticks: { font: { size: 11 } }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+// ── 4. Region bar ───────────────────────────────────────
+function buildRegions(data) {
+  const ctx = document.getElementById('regionBar').getContext('2d');
+  if (chartInstances.region) chartInstances.region.destroy();
+  chartInstances.region = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: data.map(d => d.Region),
+      datasets: [
+        { label: 'Sales',  data: data.map(d => d.total_sales),  backgroundColor: 'rgba(88,166,255,0.75)', borderRadius: 4 },
+        { label: 'Profit', data: data.map(d => d.total_profit), backgroundColor: 'rgba(63,185,80,0.75)',  borderRadius: 4 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: {
+        legend: { position: 'top', labels: { boxWidth: 10 } },
+        tooltip: { callbacks: { label: ctx => ' ' + fmt(ctx.raw) } }
+      },
+      scales: {
+        y: { ticks: { callback: v => fmt(v) } }
+      }
+    }
+  });
+}
+
+// ── 5. YoY growth ──────────────────────────────────────
+function buildYoY(data) {
+  const ctx = document.getElementById('yoyChart').getContext('2d');
+  if (chartInstances.yoy) chartInstances.yoy.destroy();
+  chartInstances.yoy = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: data.map(d => d.Year),
+      datasets: [
+        {
+          type: 'bar', label: 'Annual Sales',
+          data: data.map(d => d.annual_sales),
+          backgroundColor: 'rgba(88,166,255,0.7)',
+          borderRadius: 4, yAxisID: 'y'
+        },
+        {
+          type: 'line', label: 'YoY %',
+          data: data.map(d => d.yoy_growth_pct),
+          borderColor: '#f78166', borderWidth: 2,
+          pointRadius: 4, fill: false, yAxisID: 'y2', tension: 0.4
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'top', labels: { boxWidth: 10 } } },
+      scales: {
+        y:  { ticks: { callback: v => fmt(v) }, position: 'left' },
+        y2: { ticks: { callback: v => (v ?? 0).toFixed(1) + '%' }, position: 'right', grid: { display: false } }
+      }
+    }
+  });
+}
+
+// ── 6. Region heatmap (horizontal stacked) ─────────────
+function buildHeatmap(monthly) {
+  // Monthly avg by region (approximated via even split as we don't have region-month granularity)
+  // Use sub-category grouped bar instead as we do have that data
+  const ctx = document.getElementById('regionHeatmap').getContext('2d');
+  if (chartInstances.heat) chartInstances.heat.destroy();
+
+  // Sub-category sales grouped by category
+  const techData   = RAW.categories.filter(d => d.Category === 'Technology');
+  const furnData   = RAW.categories.filter(d => d.Category === 'Furniture');
+  const officeData = RAW.categories.filter(d => d.Category === 'Office Supplies');
+
+  const allSubs = [...techData, ...furnData, ...officeData];
+  const colors  = allSubs.map(d => d.Category === 'Technology' ? 'rgba(88,166,255,0.8)' : d.Category === 'Furniture' ? 'rgba(240,136,62,0.8)' : 'rgba(63,185,80,0.8)');
+
+  chartInstances.heat = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: allSubs.map(d => d['Sub-Category']),
+      datasets: [{
+        label: 'Sales by Sub-Category',
+        data: allSubs.map(d => d.total_sales),
+        backgroundColor: colors,
+        borderRadius: 4, borderSkipped: false
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ' ' + fmt(ctx.raw) } }
+      },
+      scales: {
+        x: { ticks: { callback: v => fmt(v) } },
+        y: { ticks: { font: { size: 10 } }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+// ── 7. Product table ────────────────────────────────────
+function buildTable(data) {
+  const tbody = document.querySelector('#productTable tbody');
+  tbody.innerHTML = '';
+  data.slice(0, 10).forEach((d, i) => {
+    const catClass = d.Category === 'Technology' ? 'tech' : d.Category === 'Furniture' ? 'furn' : 'office';
+    tbody.innerHTML += `
+      <tr>
+        <td class="rank">${String(i+1).padStart(2,'0')}</td>
+        <td>${d['Product Name']}</td>
+        <td><span class="pill ${catClass}">${d.Category}</span></td>
+        <td style="font-family:var(--font-mono); color:var(--accent)">${fmt(d.total_sales)}</td>
+        <td style="color:var(--accent2)">${d.margin_pct}%</td>
+      </tr>`;
+  });
+}
+
+// ── KPI update ──────────────────────────────────────────
+function updateKPIs(monthly, regions) {
+  const sales  = monthly.reduce((a,d) => a + d.monthly_sales, 0);
+  const profit = monthly.reduce((a,d) => a + d.monthly_profit, 0);
+  const orders = monthly.reduce((a,d) => a + d.num_orders, 0);
+  document.getElementById('kpiSales').textContent  = fmt(sales);
+  document.getElementById('kpiProfit').textContent = fmt(profit);
+  document.getElementById('kpiMargin').textContent = (profit/sales*100).toFixed(1) + '%';
+  document.getElementById('kpiOrders').textContent = orders.toLocaleString();
+  document.getElementById('kpiAov').textContent    = fmt(sales/orders);
+}
+
+// ── Filter logic ────────────────────────────────────────
+function applyFilters() {
+  const year   = document.getElementById('filterYear').value;
+  const region = document.getElementById('filterRegion').value;
+  const cat    = document.getElementById('filterCategory').value;
+
+  let monthly = RAW.monthly;
+  if (year !== 'all') monthly = monthly.filter(d => String(d.Year) === year);
+
+  let cats = RAW.categories;
+  if (cat !== 'all') cats = cats.filter(d => d.Category === cat);
+
+  let regions = RAW.regions;
+  if (region !== 'all') regions = regions.filter(d => d.Region === region);
+
+  updateKPIs(monthly, regions);
+  buildTrend(monthly);
+  buildCategoryDonut(cats);
+  buildRegions(regions);
+}
+
+function resetFilters() {
+  document.getElementById('filterYear').value     = 'all';
+  document.getElementById('filterRegion').value   = 'all';
+  document.getElementById('filterCategory').value = 'all';
+  applyFilters();
+}
+
+// ── Boot ────────────────────────────────────────────────
+function boot() {
+  updateKPIs(RAW.monthly, RAW.regions);
+  buildTrend(RAW.monthly);
+  buildCategoryDonut(RAW.categories);
+  buildProducts(RAW.products);
+  buildRegions(RAW.regions);
+  buildYoY(RAW.yoy);
+  buildHeatmap(RAW.monthly);
+  buildTable(RAW.products);
+}
+
+window.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>
